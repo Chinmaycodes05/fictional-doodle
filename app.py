@@ -120,28 +120,22 @@ def main():
     st.title("📚 AI Question Generator")
     st.write("Upload your study material (PDF) and let AI generate practice questions for you!")
 
+    # Get API key from secrets (no user input needed)
+    try:
+        if "GROQ_API_KEY" in st.secrets:
+            api_key = st.secrets["GROQ_API_KEY"]
+        elif os.getenv("GROQ_API_KEY"):
+            api_key = os.getenv("GROQ_API_KEY")
+        else:
+            st.error("API key not configured. Please contact the administrator.")
+            st.stop()
+    except Exception as e:
+        st.error("Error loading API configuration. Please try again later.")
+        st.stop()
+
     # Sidebar for configuration
     with st.sidebar:
-        st.header("Configuration")
-        
-        # API Key handling
-        api_key = st.text_input("Enter Groq API Key", type="password", help="Get your key from console.groq.com")
-        if not api_key:
-            # Try to load from secrets or env
-            try:
-                if "GROQ_API_KEY" in st.secrets:
-                    api_key = st.secrets["GROQ_API_KEY"]
-            except (FileNotFoundError, Exception):
-                pass
-
-            if not api_key and os.getenv("GROQ_API_KEY"):
-                api_key = os.getenv("GROQ_API_KEY")
-
-        if not api_key:
-            st.warning("Please provide a Groq API Key to proceed.")
-            st.stop()
-            
-        st.divider()
+        st.header("Question Settings")
         
         question_type = st.selectbox(
             "Question Type",
