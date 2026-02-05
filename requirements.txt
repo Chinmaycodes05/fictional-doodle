@@ -2,3 +2,4 @@ streamlit
 groq
 pypdf
 python-dotenv
+PyPDF2

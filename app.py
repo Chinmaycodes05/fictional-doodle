@@ -100,9 +100,13 @@ def main():
         api_key = st.text_input("Enter Groq API Key", type="password", help="Get your key from console.groq.com")
         if not api_key:
             # Try to load from secrets or env
-            if "GROQ_API_KEY" in st.secrets:
-                api_key = st.secrets["GROQ_API_KEY"]
-            elif os.getenv("GROQ_API_KEY"):
+            try:
+                if "GROQ_API_KEY" in st.secrets:
+                    api_key = st.secrets["GROQ_API_KEY"]
+            except (FileNotFoundError, Exception):
+                pass
+
+            if not api_key and os.getenv("GROQ_API_KEY"):
                 api_key = os.getenv("GROQ_API_KEY")
 
         if not api_key:
