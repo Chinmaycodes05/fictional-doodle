@@ -14,20 +14,21 @@ st.set_page_config(
     layout="wide"
 )
 
-# Custom CSS for styling
+# Custom CSS for dark mode styling
 st.markdown("""
 <style>
     .stApp {
-        background-color: #f0f2f6;
+        background-color: #0e1117;
+        color: #fafafa;
     }
     .main {
-        background-color: white;
+        background-color: #262730;
         padding: 2rem;
         border-radius: 0.5rem;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
     }
-    h1 {
-        color: #1f2937;
+    h1, h2, h3 {
+        color: #fafafa;
     }
     .stButton>button {
         background-color: #3b82f6;
@@ -40,6 +41,33 @@ st.markdown("""
     }
     .stButton>button:hover {
         background-color: #2563eb;
+    }
+    .stSelectbox>div>div {
+        background-color: #262730;
+        color: #fafafa;
+    }
+    .stTextInput>div>div>input {
+        background-color: #262730;
+        color: #fafafa;
+        border: 1px solid #4a5568;
+    }
+    .stFileUploader>div>div {
+        background-color: #262730;
+        border: 2px dashed #4a5568;
+    }
+    .stExpander {
+        background-color: #262730;
+        border: 1px solid #4a5568;
+    }
+    .stSidebar {
+        background-color: #1a1d29;
+    }
+    .stMarkdown {
+        color: #fafafa;
+    }
+    .stAlert {
+        background-color: #262730;
+        color: #fafafa;
     }
 </style>
 """, unsafe_allow_html=True)
